@@ -5,6 +5,8 @@ use App\Livewire\AcademicYears\AcademicYearIndex;
 use App\Livewire\AcademicYears\EditAcademicYear;
 use App\Livewire\Classes\ClassIndex;
 use App\Livewire\Dashboard;
+use App\Livewire\Fees\FeeIndex;
+use App\Livewire\Fees\StudentFees;
 use App\Livewire\Members\MemberIndex;
 use App\Livewire\Platform\PlatformSchools;
 use App\Livewire\School\SchoolSettings;
@@ -34,6 +36,8 @@ Route::middleware('auth')->group(function () {
         Route::get('/students/{student}/edit', EditStudent::class)->name('students.edit');
         Route::get('/classes', ClassIndex::class)->name('classes.index');
         Route::get('/staff', StaffProfileIndex::class)->name('staff.index');
+        Route::get('/fees', FeeIndex::class)->name('fees.index');
+        Route::get('/fees/students/{student}', StudentFees::class)->name('fees.student');
         Route::get('/members', MemberIndex::class)->name('members.index');
         Route::get('/settings', SchoolSettings::class)->name('school.settings');
     });

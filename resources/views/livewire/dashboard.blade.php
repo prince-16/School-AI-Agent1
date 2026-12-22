@@ -25,5 +25,15 @@
             <p class="text-sm text-slate-500">Classes</p>
             <p class="mt-2 text-lg font-semibold text-slate-900">{{ $classCount }}</p>
         </section>
+        @if ($canViewFees)
+            <section class="rounded-lg border border-slate-200 bg-white p-4">
+                <p class="text-sm text-slate-500">Pending fees</p>
+                <p class="mt-2 text-lg font-semibold text-slate-900">{{ $pendingFees }}</p>
+            </section>
+            <section class="rounded-lg border border-slate-200 bg-white p-4">
+                <p class="text-sm text-slate-500">Collected this month</p>
+                <p class="mt-2 text-lg font-semibold text-slate-900">{{ $collectedThisMonth }}</p>
+            </section>
+        @endif
     </div>
 </div>
