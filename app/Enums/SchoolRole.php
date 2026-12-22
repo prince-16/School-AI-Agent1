@@ -26,7 +26,15 @@ enum SchoolRole: string
     {
         return match ($this) {
             self::Admin => SchoolPermission::cases(),
-            self::Accountant, self::Teacher, self::Staff => [
+            self::Accountant => [
+                SchoolPermission::AcademicYearsView,
+                SchoolPermission::StudentsView,
+                SchoolPermission::ClassesView,
+                SchoolPermission::StaffView,
+                SchoolPermission::FeesView,
+                SchoolPermission::FeesManage,
+            ],
+            self::Teacher, self::Staff => [
                 SchoolPermission::AcademicYearsView,
                 SchoolPermission::StudentsView,
                 SchoolPermission::ClassesView,
