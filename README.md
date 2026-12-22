@@ -1,6 +1,6 @@
 # School
 
-A Laravel school management app. Each school’s records stay inside that school. Fees, attendance, exams, and the AI agent are later phases.
+A Laravel school management app. Each school’s records stay inside that school. Attendance, exams, and the AI agent are later phases.
 
 This document covers what is built today. Update it when a new phase lands.
 
@@ -14,15 +14,17 @@ This document covers what is built today. Update it when a new phase lands.
 - Academic years for the open school. One year is current. Dates cannot overlap, and the current year cannot be deleted until another year is current.
 - Students, parents or guardians, classes, sections, and enrollments for one academic year. A student has one enrollment per year. Roll numbers are unique inside a section.
 - Staff profiles add an employee code to an existing member. A class teacher must be an active teacher at that school.
+- Fee heads, fee assignments, and payments for the current academic year. Amounts are stored in paise. Pending fee is assigned minus paid, calculated in PHP. A payment cannot be more than the pending fee.
+- A school admin and an accountant can manage fees. Teachers and staff cannot open the fees pages.
 - A platform admin can create schools and open any school. Everyone else only opens schools they belong to.
 
-After you open a school, use **Academic years**, **Students**, **Classes**, **Staff**, and **Members** in the navigation. The dashboard counts belong to that school only. Creating a school does not copy years, students, or members from another school.
+After you open a school, use **Academic years**, **Students**, **Classes**, **Staff**, **Fees**, and **Members** in the navigation. The dashboard counts belong to that school only. Creating a school does not copy years, students, or members from another school.
 
 ## Not built yet
 
-Fees, attendance, exams, homework, timetables, expenses, reports, and the AI agent.
+Attendance, exams, homework, timetables, expenses, reports, and the AI agent.
 
-Next phase: **Fees** — fee heads, assignments, and payments, with dues calculated in PHP.
+Next phase: **AI agent** — English and Hinglish answers from the live fee and enrollment records.
 
 ## Requirements
 
@@ -56,7 +58,7 @@ Every seeded account uses the password `password`. These accounts are for local 
 | `meera.iyer@greenwood.test` | Greenwood High, school admin |
 | `asha.verma@riverside.test` | Riverside Public School as admin, and St. Mary's Academy as teacher |
 
-The seeder also adds accountants, teachers, staff, and two suspended members across Greenwood High (`GWH`), Riverside Public School (`RPS`), and St. Mary's Academy (`SMA`). Greenwood High also gets Class 10, Section A (class teacher Anita Desai), students Tarun Sharma (`GWH-101`) and Abhishek Gupta (`GWH-102`) enrolled for 2026-27, guardian Ramesh Sharma, and staff profile `T-01`. Run `php artisan db:seed` again safely; it skips records that already exist.
+The seeder also adds accountants, teachers, staff, and two suspended members across Greenwood High (`GWH`), Riverside Public School (`RPS`), and St. Mary's Academy (`SMA`). Greenwood High also gets Class 10, Section A (class teacher Anita Desai), students Tarun Sharma (`GWH-101`) and Abhishek Gupta (`GWH-102`) enrolled for 2026-27, guardian Ramesh Sharma, and staff profile `T-01`. Both students are assigned Tuition of ₹15,000.00. Tarun has paid ₹5,000.00, so ₹10,000.00 is pending. Abhishek has paid nothing, so ₹15,000.00 is pending. Run `php artisan db:seed` again safely; it skips records that already exist.
 
 ## Tests
 

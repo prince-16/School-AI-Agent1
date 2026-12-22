@@ -3,6 +3,9 @@
 namespace Database\Seeders;
 
 use App\Actions\AcademicYears\SaveAcademicYear;
+use App\Actions\Fees\AssignFee;
+use App\Actions\Fees\RecordPayment;
+use App\Actions\Fees\SaveFeeHead;
 use App\Actions\People\AttachGuardian;
 use App\Actions\People\EnrollStudent;
 use App\Actions\People\SaveSchoolClass;
@@ -17,12 +20,16 @@ use App\Enums\MembershipStatus;
 use App\Enums\SchoolPermission;
 use App\Enums\SchoolRole;
 use App\Exceptions\SchoolRuleException;
+use App\Models\FeeAssignment;
+use App\Models\FeeHead;
+use App\Models\Payment;
 use App\Models\School;
 use App\Models\SchoolClass;
 use App\Models\Section;
 use App\Models\Student;
 use App\Models\User;
 use App\Services\SchoolContext;
+use App\Support\Money;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Password;
@@ -61,8 +68,13 @@ class DemoDataSeeder extends Seeder
         }
 
         $this->seedClassroom();
+        $this->seedFees();
         $this->directPermissionExample();
         $this->frameworkRows();
+
+        School::query()->each(function (School $school): void {
+            $this->provisionSchoolAccess->handle($school);
+        });
     }
 
     /**
@@ -302,6 +314,76 @@ class DemoDataSeeder extends Seeder
                 throw $exception;
             }
         }
+    }
+
+    private function seedFees(): void
+    {
+        $school = School::query()->where('code', 'GWH')->first();
+
+        if ($school === null || $school->current_academic_year_id === null) {
+            return;
+        }
+
+        $this->schoolContext->forSchool($school, function () use ($school): void {
+            $head = $this->ensureFeeHead($school, 'Tuition');
+            $tarun = $school->students()->where('admission_number', 'GWH-101')->first();
+            $abhishek = $school->students()->where('admission_number', 'GWH-102')->first();
+
+            if ($tarun !== null) {
+                $this->ensureFeeAssignment($school, $tarun, $head, '15000.00', '2026-06-30');
+                $this->ensurePayment($school, $tarun, '5000.00', '2026-12-10', 'seed-tarun-tuition');
+            }
+
+            if ($abhishek !== null) {
+                $this->ensureFeeAssignment($school, $abhishek, $head, '15000.00', '2026-06-30');
+            }
+        });
+    }
+
+    private function ensureFeeHead(School $school, string $name): FeeHead
+    {
+        $existing = FeeHead::query()->where('name', $name)->first();
+
+        if ($existing !== null) {
+            return $existing;
+        }
+
+        return app(SaveFeeHead::class)->handle($school, ['name' => $name]);
+    }
+
+    private function ensureFeeAssignment(School $school, Student $student, FeeHead $head, string $amount, string $dueOn): void
+    {
+        $existing = FeeAssignment::query()
+            ->where('student_id', $student->id)
+            ->where('academic_year_id', $school->current_academic_year_id)
+            ->where('fee_head_id', $head->id)
+            ->exists();
+
+        if ($existing) {
+            return;
+        }
+
+        app(AssignFee::class)->handle($school, [
+            'student_id' => $student->id,
+            'fee_head_id' => $head->id,
+            'amount_paise' => Money::paiseFromRupees($amount),
+            'due_on' => $dueOn,
+        ]);
+    }
+
+    private function ensurePayment(School $school, Student $student, string $amount, string $paidOn, string $reference): void
+    {
+        if (Payment::query()->where('reference', $reference)->exists()) {
+            return;
+        }
+
+        app(RecordPayment::class)->handle($school, [
+            'student_id' => $student->id,
+            'amount_paise' => Money::paiseFromRupees($amount),
+            'paid_on' => $paidOn,
+            'method' => 'cash',
+            'reference' => $reference,
+        ]);
     }
 
     private function ensureStaffProfile(School $school, int $userId, string $employeeCode, string $designation): void
