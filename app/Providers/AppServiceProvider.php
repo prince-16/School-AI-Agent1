@@ -2,6 +2,8 @@
 
 namespace App\Providers;
 
+use App\Contracts\LlmClient;
+use App\Services\OpenAiLlmClient;
 use App\Services\SchoolContext;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Http\Request;
@@ -18,6 +20,7 @@ class AppServiceProvider extends ServiceProvider
     public function register(): void
     {
         $this->app->singleton(SchoolContext::class);
+        $this->app->bind(LlmClient::class, OpenAiLlmClient::class);
     }
 
     /**

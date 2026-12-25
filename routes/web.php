@@ -3,6 +3,7 @@
 use App\Http\Controllers\Auth\LoginController;
 use App\Livewire\AcademicYears\AcademicYearIndex;
 use App\Livewire\AcademicYears\EditAcademicYear;
+use App\Livewire\Assistant\AssistantChat;
 use App\Livewire\Classes\ClassIndex;
 use App\Livewire\Dashboard;
 use App\Livewire\Fees\FeeIndex;
@@ -38,6 +39,7 @@ Route::middleware('auth')->group(function () {
         Route::get('/staff', StaffProfileIndex::class)->name('staff.index');
         Route::get('/fees', FeeIndex::class)->name('fees.index');
         Route::get('/fees/students/{student}', StudentFees::class)->name('fees.student');
+        Route::get('/assistant', AssistantChat::class)->name('assistant.index');
         Route::get('/members', MemberIndex::class)->name('members.index');
         Route::get('/settings', SchoolSettings::class)->name('school.settings');
     });

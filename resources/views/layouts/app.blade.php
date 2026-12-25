@@ -48,6 +48,9 @@
                         @can('viewAny', App\Models\FeeHead::class)
                             <a href="{{ route('fees.index') }}" class="rounded-md px-3 py-1.5 text-slate-700 hover:bg-slate-100">Fees</a>
                         @endcan
+                        @can('viewAny', App\Models\AiConversation::class)
+                            <a href="{{ route('assistant.index') }}" class="rounded-md px-3 py-1.5 text-slate-700 hover:bg-slate-100">Assistant</a>
+                        @endcan
                         @can('viewAny', App\Models\SchoolMembership::class)
                             <a href="{{ route('members.index') }}" class="rounded-md px-3 py-1.5 text-slate-700 hover:bg-slate-100">Members</a>
                         @endcan

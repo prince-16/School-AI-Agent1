@@ -17,4 +17,5 @@ enum SchoolPermission: string
     case StaffManage = 'staff.manage';
     case FeesView = 'fees.view';
     case FeesManage = 'fees.manage';
+    case AssistantUse = 'assistant.use';
 }

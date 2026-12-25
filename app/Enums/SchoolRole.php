@@ -33,12 +33,14 @@ enum SchoolRole: string
                 SchoolPermission::StaffView,
                 SchoolPermission::FeesView,
                 SchoolPermission::FeesManage,
+                SchoolPermission::AssistantUse,
             ],
             self::Teacher, self::Staff => [
                 SchoolPermission::AcademicYearsView,
                 SchoolPermission::StudentsView,
                 SchoolPermission::ClassesView,
                 SchoolPermission::StaffView,
+                SchoolPermission::AssistantUse,
             ],
         };
     }

@@ -1,6 +1,6 @@
 # School
 
-A Laravel school management app. Each school’s records stay inside that school. Attendance, exams, and the AI agent are later phases.
+A Laravel school management app. Each school’s records stay inside that school. Attendance and exams are later phases.
 
 This document covers what is built today. Update it when a new phase lands.
 
@@ -16,15 +16,18 @@ This document covers what is built today. Update it when a new phase lands.
 - Staff profiles add an employee code to an existing member. A class teacher must be an active teacher at that school.
 - Fee heads, fee assignments, and payments for the current academic year. Amounts are stored in paise. Pending fee is assigned minus paid, calculated in PHP. A payment cannot be more than the pending fee.
 - A school admin and an accountant can manage fees. Teachers and staff cannot open the fees pages.
+- The assistant answers English and Hinglish questions from this school’s records. It can report one student’s fee, students with pending fees, collection for a month, and the enrollment count. It does not invent a figure when the record is missing. Fee questions are limited to a school admin and an accountant.
 - A platform admin can create schools and open any school. Everyone else only opens schools they belong to.
 
-After you open a school, use **Academic years**, **Students**, **Classes**, **Staff**, **Fees**, and **Members** in the navigation. The dashboard counts belong to that school only. Creating a school does not copy years, students, or members from another school.
+After you open a school, use **Academic years**, **Students**, **Classes**, **Staff**, **Fees**, **Assistant**, and **Members** in the navigation. The dashboard counts belong to that school only. Creating a school does not copy years, students, or members from another school.
+
+The assistant needs an API key in `OPENAI_API_KEY`. Without that key, the Assistant page says it is not configured. A free Gemini key from Google AI Studio can be used by setting `OPENAI_MODEL=gemini-3.5-flash-lite` and `OPENAI_BASE_URL=https://generativelanguage.googleapis.com/v1beta/openai`.
 
 ## Not built yet
 
-Attendance, exams, homework, timetables, expenses, reports, and the AI agent.
+Attendance, exams, homework, timetables, expenses, and reports.
 
-Next phase: **AI agent** — English and Hinglish answers from the live fee and enrollment records.
+Next phase: **Attendance** — daily attendance, monthly and quarterly percentages, and students under 75%.
 
 ## Requirements
 
